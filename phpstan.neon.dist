@@ -1,0 +1,20 @@
+includes:
+    - vendor/nunomaduro/larastan/extension.neon
+
+parameters:
+    # PHPStan strictness level (0 = loose, 9 = strictest)
+    level: 6
+
+    # Directories to analyse
+    paths:
+        - app
+        - database
+        - routes
+
+    # Ignore common Laravel false positives
+    ignoreErrors:
+        - '#Call to an undefined method Illuminate\\Support\\Facades\\[A-Za-z]+::#'
+        - '#Property [A-Za-z0-9_]+ does not exist on#'
+
+    # Allow ignore patterns that don't match in a given run
+    reportUnmatchedIgnoredErrors: false
